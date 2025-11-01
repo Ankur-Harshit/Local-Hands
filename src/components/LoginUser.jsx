@@ -11,7 +11,7 @@ const LoginUser = () => {
   const navigate = useNavigate();
   const handleLogin = async ()=>{
     try{
-      const res = axios.post(BASE_URL + "/login-user", {
+      const res = await axios.post(BASE_URL + "/login-user", {
         email, password
       }, {
         withCredentials: true,

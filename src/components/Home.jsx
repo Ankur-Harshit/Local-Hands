@@ -102,10 +102,13 @@ export default function Home() {
           >
             Join Now
           </div>
-          <div onClick={() => {
+          <div
+            onClick={() => {
               setRedirectType("login");
               setRoleModalOpen(true);
-            }} className="btn btn-outline rounded-full px-8">
+            }}
+            className="btn btn-outline rounded-full px-8"
+          >
             Login
           </div>
         </div>
@@ -229,6 +232,115 @@ export default function Home() {
           </motion.div>
         </div>
       </section>
+      {/* Animated Local Hands Section */}
+      <section className="py-16 flex flex-col items-center justify-center bg-white border-y-4 border-blue-500/20 shadow-sm">
+        <motion.h2
+          className="text-4xl md:text-5xl font-bold flex items-center justify-center"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="text-blue-600 drop-shadow-sm">Local&nbsp;</span>
+          <motion.span
+            animate={{
+              backgroundPosition: ["50% 0%", "50% 100%", "50% 0%"],
+              opacity: [0.8, 1, 0.8],
+              scale: [1, 1.02, 1],
+            }}
+            transition={{
+              duration: 6,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="bg-gradient-to-b from-blue-500 via-cyan-400 to-indigo-500 bg-[length:200%_200%] text-transparent bg-clip-text drop-shadow-md"
+          >
+            Hands
+          </motion.span>
+        </motion.h2>
+
+        <motion.div
+          className="w-40 h-1 mt-4 rounded-full bg-gradient-to-r from-blue-400 via-indigo-500 to-purple-500 shadow-lg"
+          animate={{
+            opacity: [0.6, 1, 0.6],
+            scale: [1, 1.05, 1],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        ></motion.div>
+
+        <motion.p
+          className="mt-6 text-gray-600 max-w-xl text-center text-sm md:text-base px-6"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+        >
+          Our name says it all — “Local Hands” is about uplifting those who work
+          with skill, dedication, and pride. Watch our mission come alive with
+          every helping hand.
+        </motion.p>
+      </section>
+      <section>
+        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center md:gap-8">
+            <div>
+              <div className="max-w-prose md:max-w-none">
+                <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                </h2>
+
+                <p className="mt-4 text-gray-700">
+                  Lorem ipsum dolor sit amet consectetur adipisicing elit.
+                  Tenetur doloremque saepe architecto maiores repudiandae amet
+                  perferendis repellendus, reprehenderit voluptas sequi.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <img
+                src="https://images.unsplash.com/photo-1731690415686-e68f78e2b5bd?q=80&amp;w=2670&amp;auto=format&amp;fit=crop&amp;ixlib=rb-4.0.3&amp;ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                className="rounded"
+                alt=""
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+  <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-center md:gap-8">
+      
+      {/* Image First */}
+      <div className="md:order-1">
+        <img
+          src="https://images.unsplash.com/photo-1731690415686-e68f78e2b5bd?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          className="rounded"
+          alt=""
+        />
+      </div>
+
+      {/* Text Second */}
+      <div className="md:order-2">
+        <div className="max-w-prose md:max-w-none">
+          <h2 className="text-2xl font-semibold text-gray-900 sm:text-3xl">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+          </h2>
+
+          <p className="mt-4 text-gray-700">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur doloremque saepe
+            architecto maiores repudiandae amet perferendis repellendus, reprehenderit voluptas
+            sequi.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 
       {/* Worker Carousel (Manually Added) */}
       <section className="py-12 bg-[#F8F9FA]">
@@ -376,14 +488,14 @@ export default function Home() {
             <p className="mb-6 text-gray-600">Are you a User or a Worker?</p>
             <div className="flex justify-center gap-4">
               <Link
-                to={`/${redirectType}`+`user`}
+                to={`/${redirectType}` + `user`}
                 className="btn btn-primary px-6"
                 onClick={() => setRoleModalOpen(false)}
               >
                 User
               </Link>
               <Link
-                to={`/${redirectType}`+`worker`}
+                to={`/${redirectType}` + `worker`}
                 className="btn btn-outline px-6"
                 onClick={() => setRoleModalOpen(false)}
               >
