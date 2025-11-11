@@ -12,6 +12,7 @@ import UserOngoingJobs from "./components/UserOngoingJobs";
 import UserAssignWorker from "./components/UserAssignWorker";
 import UserAssignedJobs from "./components/UserAssignedJobs";
 import UserHistory from "./components/UserHistory";
+import Error from "./components/Error";
 export default function App() {
   return (
     <BrowserRouter basename="/">
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="/user/job/assign" element={<UserAssignWorker/>}/>
           <Route path="/user/job/assigned" element={<UserAssignedJobs/>}/>
           <Route path="/user/job/history" element={<UserHistory/>}/>
+          <Route path="/error" element={<Error />}/>
         </Route>
       </Routes>
     </BrowserRouter>

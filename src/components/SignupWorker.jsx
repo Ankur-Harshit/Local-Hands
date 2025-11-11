@@ -6,26 +6,48 @@ import axios from "axios";
 import BASE_URL from "../utils/constant";
 
 const SignupWorker = () => {
-    const [error, setError] = useState("");
-    const navigate = useNavigate();
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [otp, setOtp] = useState("");
+  const [showOtp, setShowOtp] = useState(true);
+  const [showSignUp, setShowSignUp] = useState(false);
 
-    const handleSignUp = async ()=>{
-        try{
-            const res = await axios.post(BASE_URL + "/signup-worker", 
-                {firstName, lastName, email, password},
-                {withCredentials: true},
-            );
-            return navigate("/loginworker");
+  const handleSendotp = async () => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/request-otp",
+        {
+          email: email,
+        },
+        {
+          withCredentials: true,
         }
-        catch(err){
-            console.log(err);
-            setError(err?.response?.data);
-        }
-    }    
+      );
+      setShowOtp(false);
+      setShowSignUp(true);
+    } catch (err) {
+      console.log(err);
+      setError(err?.response?.data);
+    }
+  };
+
+  const handleSignUp = async () => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/signup-worker",
+        { firstName, lastName, email, password, otp },
+        { withCredentials: true }
+      );
+      return navigate("/loginworker");
+    } catch (err) {
+      console.log(err);
+      setError(err?.response?.data);
+    }
+  };
   return (
     <div
       data-theme="androidtheme"
@@ -40,55 +62,63 @@ const SignupWorker = () => {
             alt="Local Hands Logo"
             className="w-15 h-12 rounded-md shadow-sm"
           />
-          <h1 className="text-xl font-semibold tracking-tight text-black">Local Hands</h1>
+          <h1 className="text-xl font-semibold tracking-tight text-black">
+            Local Hands
+          </h1>
         </div>
       </nav>
 
       {/* ===== Main Content ===== */}
-      <div
-        className="flex flex-col items-center justify-center flex-grow px-4 py-4"
-      >
+      <div className="flex flex-col items-center justify-center flex-grow px-4 py-4">
         <div className="w-full max-w-md bg-base-200 rounded-xl shadow-xl shadow-neutral-900 p-8 space-y-6 backdrop-blur-md">
           <div className="text-center">
             <h2 className="text-2xl font-bold text-primary">Sign Up</h2>
-            <h2 className="text-sm font-light text-white">Discover Works as per your need</h2>
+            <h2 className="text-sm font-light text-white">
+              Discover Works as per your need
+            </h2>
           </div>
 
           <div className="space-y-4">
             <div>
               <label className="label">
                 <span className="label-text font-medium">First Name</span>
-              </label>  
+              </label>
               <input
                 type="text"
                 placeholder="First Name"
                 className="input input-bordered w-full rounded-xl focus:input-primary"
                 value={firstName}
-                onChange={(e)=>{setFirstName(e.target.value)}}
+                onChange={(e) => {
+                  setFirstName(e.target.value);
+                }}
               />
             </div>
             <div>
               <label className="label">
                 <span className="label-text font-medium">Last Name</span>
-              </label>  
+              </label>
               <input
                 type="text"
                 placeholder="Last Name"
                 className="input input-bordered w-full rounded-xl focus:input-primary"
                 value={lastName}
-                onChange={(e)=>{setLastName(e.target.value)}}
+                onChange={(e) => {
+                  setLastName(e.target.value);
+                }}
               />
             </div>
             <div>
               <label className="label">
                 <span className="label-text font-medium">Email</span>
-              </label>  
+              </label>
               <input
                 type="email"
                 placeholder="example@email.com"
                 className="input input-bordered w-full rounded-xl focus:input-primary"
                 value={email}
-                onChange={(e)=>{setEmail(e.target.value)}}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                }}
               />
             </div>
 
@@ -101,21 +131,48 @@ const SignupWorker = () => {
                 placeholder="••••••••"
                 className="input input-bordered w-full rounded-xl focus:input-primary"
                 value={password}
-                onChange={(e)=>{setPassword(e.target.value)}}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                }}
               />
             </div>
+            {showSignUp && (
+              <div>
+                <label className="label">
+                  <span className="label-text font-medium">OTP</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="otp"
+                  className="input input-bordered w-full rounded-xl focus:input-primary"
+                  value={otp}
+                  onChange={(e) => {
+                    setOtp(e.target.value);
+                  }}
+                />
+              </div>
+            )}
             {error && (
               <div className="text-red-400 text-center text-sm font-medium">
                 {error}
               </div>
             )}
-
-            <button
-              className="btn btn-primary w-full rounded-full mt-2"
-              onClick={handleSignUp}
-            >
-              Sign Up
-            </button>
+            {showOtp && (
+              <button
+                className="btn btn-primary w-full rounded-full mt-2"
+                onClick={handleSendotp}
+              >
+                Send OTP
+              </button>
+            )}
+            {showSignUp && (
+              <button
+                className="btn btn-primary w-full rounded-full mt-2"
+                onClick={handleSignUp}
+              >
+                Sign Up
+              </button>
+            )}
           </div>
 
           <div className="divider text-sm">or continue with</div>
