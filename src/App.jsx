@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Body from "./components/Body";
-import Home from "./components/home";
+import Home from "./components/Home";
 import LoginUser from "./components/LoginUser";
 import LoginWorker from "./components/LoginWorker";
 import SignupWorker from "./components/SignupWorker";
